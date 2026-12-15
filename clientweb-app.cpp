@@ -5872,12 +5872,12 @@ static GtkWidget *make_header_menu_button(ClientWebWindow *owner,
             switch (entries[i].action) {
             case WindowMenuAction::NewTerminalTab:
                 key = GDK_KEY_T;
-                modifiers = GDK_CONTROL_MASK;
+                modifiers = GDK_MOD1_MASK;
                 break;
             case WindowMenuAction::NewBrowserTab:
                 key = GDK_KEY_T;
                 modifiers = static_cast<GdkModifierType>(
-                    GDK_CONTROL_MASK | GDK_SHIFT_MASK);
+                    GDK_MOD1_MASK | GDK_SHIFT_MASK);
                 break;
             case WindowMenuAction::NewWindow:
                 key = GDK_KEY_W;
@@ -7515,11 +7515,13 @@ void add_clientweb_host_menu(const Terminal9NativeHostV1 *host,
     GtkWidget *view = host->add_menu(window, "view", "_View");
     GtkWidget *help = host->add_menu(window, "help", "_Help");
     if (file) {
-        append_host_menu_item(file, owner, host, window, "New ClientWeb _Window",
-                              WindowMenuAction::NewWindow, "<Control>w");
+        append_host_menu_item(file, owner, host, window, "New _Terminal Tab",
+                              WindowMenuAction::NewTerminalTab, "<Alt>t");
         append_host_menu_item(file, owner, host, window, "New _Browser Tab",
                               WindowMenuAction::NewBrowserTab,
-                              "<Control><Shift>t");
+                              "<Shift><Alt>t");
+        append_host_menu_item(file, owner, host, window, "New ClientWeb _Window",
+                              WindowMenuAction::NewWindow, "<Control>w");
         gtk_menu_shell_append(GTK_MENU_SHELL(file),
                               gtk_separator_menu_item_new());
         append_host_menu_item(file, owner, host, window, "_Close Window",
@@ -7545,7 +7547,7 @@ void add_clientweb_host_menu(const Terminal9NativeHostV1 *host,
     }
     if (terminal)
         append_host_menu_item(terminal, owner, host, window, "New Terminal _Tab",
-                          WindowMenuAction::NewTerminalTab, "<Control>t");
+                          WindowMenuAction::NewTerminalTab, "<Alt>t");
     if (view) {
         append_host_menu_item(view, owner, host, window, "_Hide Browser",
                               WindowMenuAction::HideBrowser,
