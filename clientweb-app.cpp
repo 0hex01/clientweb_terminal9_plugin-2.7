@@ -5998,7 +5998,7 @@ static GtkWidget *initialize_window_ui(ClientWebWindow *owner,
     gtk_header_bar_set_title(GTK_HEADER_BAR(owner->header_bar), title);
     set_window_title(owner, title); // recompose now that pane_leaf is seeded
     static const WindowMenuEntry file_entries[] = {
-        {"New Terminal Tab", WindowMenuAction::NewTerminalTab},
+        {"New Session Tab", WindowMenuAction::NewTerminalTab},
         {"New Browser Tab", WindowMenuAction::NewBrowserTab},
         {"New Window", WindowMenuAction::NewWindow},
         {nullptr, WindowMenuAction::NewWindow, true},
@@ -7515,7 +7515,7 @@ void add_clientweb_host_menu(const Terminal9NativeHostV1 *host,
     GtkWidget *view = host->add_menu(window, "view", "_View");
     GtkWidget *help = host->add_menu(window, "help", "_Help");
     if (file) {
-        append_host_menu_item(file, owner, host, window, "New _Terminal Tab",
+        append_host_menu_item(file, owner, host, window, "New _Session Tab",
                               WindowMenuAction::NewTerminalTab, "<Alt>t");
         append_host_menu_item(file, owner, host, window, "New _Browser Tab",
                               WindowMenuAction::NewBrowserTab,
@@ -7546,7 +7546,7 @@ void add_clientweb_host_menu(const Terminal9NativeHostV1 *host,
                               WindowMenuAction::ClearSelection, "Escape");
     }
     if (terminal)
-        append_host_menu_item(terminal, owner, host, window, "New Terminal _Tab",
+        append_host_menu_item(terminal, owner, host, window, "New _Session Tab",
                           WindowMenuAction::NewTerminalTab, "<Alt>t");
     if (view) {
         append_host_menu_item(view, owner, host, window, "_Hide Browser",
