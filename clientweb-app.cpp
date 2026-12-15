@@ -7524,7 +7524,7 @@ void add_clientweb_host_menu(const Terminal9NativeHostV1 *host,
                               WindowMenuAction::NewWindow, "<Control>w");
         gtk_menu_shell_append(GTK_MENU_SHELL(file),
                               gtk_separator_menu_item_new());
-        append_host_menu_item(file, owner, host, window, "_Close Window",
+        append_host_menu_item(file, owner, host, window, "Close Window",
                               WindowMenuAction::CloseWindow, "<Control>q");
         append_host_menu_item(file, owner, host, window, "Close _Other Windows",
                               WindowMenuAction::CloseOtherWindows, "<Control>x");
