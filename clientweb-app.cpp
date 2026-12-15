@@ -5832,7 +5832,10 @@ static void on_show_keyboard_shortcuts(GtkMenuItem *, gpointer data)
                      "Show link actions");
 
     add_shortcut_heading(GTK_GRID(grid), &row, "Tabs and Windows");
-    add_shortcut_row(GTK_GRID(grid), &row, "Ctrl+T", "Open a terminal tab");
+    add_shortcut_row(GTK_GRID(grid), &row, "Ctrl+T / Alt+T",
+                     "Open a terminal tab");
+    add_shortcut_row(GTK_GRID(grid), &row, "Ctrl+Shift+T / Shift+Alt+T",
+                     "Open a browser tab");
     add_shortcut_row(GTK_GRID(grid), &row, "Ctrl+W", "Open a new window");
     add_shortcut_row(GTK_GRID(grid), &row, "Ctrl+Q", "Close this window");
     add_shortcut_row(GTK_GRID(grid), &row, "Ctrl+Shift+Q",
@@ -7269,6 +7272,15 @@ static bool handle_window_shortcut(ClientWeb *app, guint keyval, guint state)
     const GdkModifierType modifiers = static_cast<GdkModifierType>(
         state & (GDK_CONTROL_MASK | GDK_SHIFT_MASK | GDK_MOD1_MASK));
     const guint key = gdk_keyval_to_upper(keyval);
+    if (modifiers == GDK_MOD1_MASK && key == GDK_KEY_T) {
+        open_new_terminal_tab(app->owner);
+        return true;
+    }
+    if (modifiers == (GDK_MOD1_MASK | GDK_SHIFT_MASK) &&
+        key == GDK_KEY_T) {
+        open_new_browser_tab(app);
+        return true;
+    }
     if (modifiers == (GDK_CONTROL_MASK | GDK_SHIFT_MASK)) {
         switch (key) {
         case GDK_KEY_T:
