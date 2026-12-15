@@ -19,14 +19,14 @@ Or install from npm — the package carries the built binary, its CEF helper,
 the launcher, and the Terminal9 plugin script:
 
 ```sh
-npm i @0hex01/clientweb-2.7          # project-local
-npm i -g @0hex01/clientweb-2.7       # puts clientweb + clientweb-app on PATH
+npm i @0hex01/clientweb          # project-local
+npm i -g @0hex01/clientweb       # puts clientweb + clientweb-app on PATH
 ```
 
 Then install the plugin from the package's loader:
 
 ```sh
-plugin "$(npm root -g)/@0hex01/clientweb-2.7/clientweb-2.7-terminal9.bash"
+plugin "$(npm root -g)/@0hex01/clientweb/clientweb-2.7-terminal9.bash"
 ```
 
 Run the standalone terminal/browser window by executing the built binary:
