@@ -5972,8 +5972,12 @@ static GtkWidget *initialize_window_ui(ClientWebWindow *owner,
             g_strchomp(cg);
             const char *leaf = strrchr(cg, '/');
             leaf = leaf ? leaf + 1 : cg;
-            if (g_str_has_prefix(leaf, "pane-"))
+            if (g_str_has_prefix(leaf, "pane")) {
                 owner->pane_leaf = leaf;
+                // cgroup leaves use pane_XXXXXXXX; show the pane name form
+                if (owner->pane_leaf.size() > 4 && owner->pane_leaf[4] == '_')
+                    owner->pane_leaf[4] = '-';
+            }
         }
     }
     owner->notebook = gtk_notebook_new();
@@ -6712,7 +6716,7 @@ static GtkWidget *make_terminal_page(ClientWeb *app)
             g_strchomp(cg);
             const gchar *leaf = strrchr(cg, '/');
             leaf = leaf ? leaf + 1 : cg;
-            if (g_str_has_prefix(leaf, "pane-"))
+            if (g_str_has_prefix(leaf, "pane"))
                 envv = g_environ_setenv(envv, "TERMINAL9_PANE_HANDOFF",
                                         leaf, TRUE);
         }
@@ -6914,11 +6918,14 @@ static gboolean gate_join_poll(gpointer data)
             leaf.pop_back();
     }
     const bool joined = !leaf.empty() && leaf != app->gate_origin_leaf &&
-                        leaf.compare(0, 5, "pane-") == 0;
+                        leaf.compare(0, 4, "pane") == 0;
     if (!joined && ++app->gate_join_ticks < 100)
         return G_SOURCE_CONTINUE;
     if (joined && app->owner) {
         app->owner->pane_leaf = leaf;
+        // cgroup leaves use pane_XXXXXXXX; show the pane name form
+        if (app->owner->pane_leaf.size() > 4 && app->owner->pane_leaf[4] == '_')
+            app->owner->pane_leaf[4] = '-';
         set_window_title(app->owner,
             gtk_window_get_title(GTK_WINDOW(app->owner->window)));
     }
