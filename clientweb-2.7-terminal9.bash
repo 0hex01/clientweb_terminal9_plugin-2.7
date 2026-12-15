@@ -9,7 +9,7 @@ _terminal9_clientweb_plugin_dir=$(
     cd -- "$_terminal9_clientweb_plugin_dir" 2>/dev/null && pwd -P
 )
 [[ -n $_terminal9_clientweb_plugin_dir ]] ||
-    _terminal9_clientweb_plugin_dir=$HOME/CascadeProjects/clientweb_terminal9_plugin-2.6
+    _terminal9_clientweb_plugin_dir=$HOME/CascadeProjects/clientweb_terminal9_plugin-2.7
 unset _terminal9_clientweb_plugin_source
 
 _terminal9_clientweb_resolve_root() {
@@ -22,7 +22,7 @@ _terminal9_clientweb_resolve_root() {
         "${CLIENTWEB_PLUGIN_ROOT:-}" \
         "$launcher_root" \
         "$_terminal9_clientweb_plugin_dir" \
-        "$HOME/CascadeProjects/clientweb_terminal9_plugin-2.6"; do
+        "$HOME/CascadeProjects/clientweb_terminal9_plugin-2.7"; do
         [[ -n $candidate ]] || continue
         if [[ -x $candidate/clientweb &&
               -f $candidate/clientweb-app.cpp &&
@@ -109,7 +109,12 @@ _terminal9_clientweb_migrate_legacy_cli() {
         "$HOME/CascadeProjects/clientweb-1.0/clientweb"|\
         "$HOME/CascadeProjects/clientweb_terminal9_plugin/clientweb"|\
         "$HOME/CascadeProjects/clientweb_terminal9_plugin-2.0/clientweb"|\
-        "$HOME/CascadeProjects/clientweb_terminal9_plugin-2.1/clientweb")
+        "$HOME/CascadeProjects/clientweb_terminal9_plugin-2.1/clientweb"|\
+        "$HOME/CascadeProjects/clientweb_terminal9_plugin-2.2/clientweb"|\
+        "$HOME/CascadeProjects/clientweb_terminal9_plugin-2.3/clientweb"|\
+        "$HOME/CascadeProjects/clientweb_terminal9_plugin-2.4/clientweb"|\
+        "$HOME/CascadeProjects/clientweb_terminal9_plugin-2.5/clientweb"|\
+        "$HOME/CascadeProjects/clientweb_terminal9_plugin-2.6/clientweb")
             if [[ ! -x $root/clientweb ]]; then
                 printf 'ClientWeb 2.7: cannot update legacy command link; 2.3 launcher is missing.\n' >&2
                 return 1
@@ -314,6 +319,15 @@ _terminal9_clientweb_open_native_window() {
         if ! rm -f -- "$legacy_module"; then
             printf 'ClientWeb 2.7: could not remove the installed legacy module %s.\n' \
                 "$legacy_module" >&2
+            return 1
+        fi
+    fi
+    if [[ ! -f $installed_module || ! -x $installed_helper ]] ||
+       ! cmp -s "$module" "$installed_module" 2>/dev/null ||
+       ! cmp -s "$helper" "$installed_helper" 2>/dev/null; then
+        printf 'ClientWeb: installing the native plugin requires authentication.\n'
+        if ! sudo -v; then
+            printf 'ClientWeb: plugin installation cancelled.\n' >&2
             return 1
         fi
     fi
