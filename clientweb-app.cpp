@@ -7542,8 +7542,12 @@ void add_clientweb_host_menu(const Terminal9NativeHostV1 *host,
                               WindowMenuAction::Paste, "<Control><Shift>v");
         append_host_menu_item(edit, owner, host, window, "Select _All",
                               WindowMenuAction::SelectAll, "<Control><Shift>a");
+        // No accelerator: GTK accelerators fire before the focused widget
+        // sees the key, which swallowed every Escape — the embedded
+        // terminal's history-vault prompt needs Esc to reach the pty.
+        // Esc still clears a selection via on_terminal_key_press.
         append_host_menu_item(edit, owner, host, window, "Clear Selection",
-                              WindowMenuAction::ClearSelection, "Escape");
+                              WindowMenuAction::ClearSelection);
     }
     if (terminal)
         append_host_menu_item(terminal, owner, host, window, "New _Session Tab",
