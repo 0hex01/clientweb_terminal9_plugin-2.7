@@ -9,6 +9,19 @@ browser.
 
 ## Install
 
+### From the tarball
+
+Download and extract the install bundle, then install the Terminal9
+plugin from a Terminal9 pane:
+
+```sh
+wget https://github.com/0hex01/clientweb_terminal9_plugin-2.7/raw/main/clientweb-2.7.tar.gz -O clientweb-2.7.tar.gz
+tar -xzf clientweb-2.7.tar.gz
+plugin "/path/to/clientweb-2.7/clientweb-2.7-terminal9.bash"
+```
+
+### From the source tree
+
 Install the Terminal9 plugin from a Terminal9 pane:
 
 ```sh
