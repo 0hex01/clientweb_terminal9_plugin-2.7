@@ -23,6 +23,10 @@ clientweb        # run the plugin
 
 The tarball also ships the standalone binary and its CEF helper — run it
 straight from the extracted directory as `./clientweb-2.7/clientweb-app`.
+The binaries link against the CEF 156 runtime, which must exist at
+`~/.cache/clientweb/cef/cef_binary_156.0.31+ge603d97+chromium-156.0.8078.146_linux64_minimal`
+(see Requirements below) — it is too large to ship in the tarball. Works
+on Debian 13 and Kodachi alike once that runtime is present.
 
 ### From the source tree
 
