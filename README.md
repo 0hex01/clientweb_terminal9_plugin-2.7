@@ -20,6 +20,9 @@ tar -xzf clientweb-2.7.tar.gz
 plugin "/path/to/clientweb-2.7/clientweb-2.7-terminal9.bash"
 ```
 
+The tarball also ships the standalone binary and its CEF helper — run it
+straight from the extracted directory as `./clientweb-2.7/clientweb-app`.
+
 ### From the source tree
 
 Install the Terminal9 plugin from a Terminal9 pane:
