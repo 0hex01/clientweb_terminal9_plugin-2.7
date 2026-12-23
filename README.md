@@ -18,6 +18,7 @@ plugin from a Terminal9 pane:
 wget https://github.com/0hex01/clientweb_terminal9_plugin-2.7/raw/main/clientweb-2.7.tar.gz -O clientweb-2.7.tar.gz
 tar -xzf clientweb-2.7.tar.gz
 plugin "/path/to/clientweb-2.7/clientweb-2.7-terminal9.bash"
+clientweb        # run the plugin
 ```
 
 The tarball also ships the standalone binary and its CEF helper — run it
